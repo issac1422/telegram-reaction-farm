@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  botfarm:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: telegram-bot-farm
+    env_file:
+      - .env
+    volumes:
+      # Persist bot data and sessions
+      - ./data:/app/data
+    stdin_open: true
+    tty: true
+    restart: unless-stopped
+    
+    # Optional: Resource limits
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 256M
+
+# Optional: Add a second service for monitoring
+# monitor:
+#   build: .
+#   command: python -m botfarm --monitor
+#   depends_on:
+#     - botfarm
+#   volumes:
+#     - ./data:/app/data
